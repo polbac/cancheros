@@ -2,7 +2,7 @@ export const siteUrl = "https://www.cancheros.rocks";
 
 export const siteName = "CANCHEROS";
 
-export const siteTitle = "CANCHEROS — rock del conurbano, San Martín BA";
+export const siteTitle = "CANCHEROS — rock del conurbano";
 
 export const siteDescription =
   "CANCHEROS es una banda de rock / garage punk de San Martín, Buenos Aires. Disco 2026 por El Espanto Rekords. Escuchá en Spotify y Bandcamp.";

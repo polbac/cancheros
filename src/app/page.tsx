@@ -2,11 +2,11 @@ import Image from "next/image";
 import SiteNav from "@/components/SiteNav";
 
 const members = [
-  "pol — órgano, sintetizadores y voz",
   "pájaro — guitarra y voz",
   "fachy — bajo y voz",
   "lu — voces y misceláneas",
   "lauti — batería y voz",
+  "pol — órgano, sintetizadores y voz",
 ];
 
 const platforms = [
