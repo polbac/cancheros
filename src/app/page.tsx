@@ -1,67 +1,236 @@
 import Image from "next/image";
+import SiteNav from "@/components/SiteNav";
+
+const members = [
+  "pol — órgano, sintetizadores y voz",
+  "pájaro — guitarra y voz",
+  "fachy — bajo y voz",
+  "lu — voces y misceláneas",
+  "lauti — batería y voz",
+];
+
+const platforms = [
+  {
+    label: "spotify",
+    href: "https://open.spotify.com/album/3dsOlbJPTiu40dO05LqgP2",
+  },
+  {
+    label: "bandcamp",
+    href: "https://elespantorekords.bandcamp.com/album/cancheros",
+  },
+];
+
+const dates = [
+  {
+    date: "6 de diciembre de 2026",
+    venue: "Ladran Sancho",
+    city: "Buenos Aires",
+    address: "Guardia Vieja 3811, Almagro",
+    with: ["Los Guisos de Mamá", "La Imprenta"],
+    status: "pasado" as const,
+    href: "https://www.instagram.com/ladran.sancho_ok/",
+  },
+];
+
+const press = [
+  {
+    source: "punk.com.ar",
+    date: "9 de noviembre de 2026",
+    title: "Cancheros Vol. 1: una mirada irónica sobre la vida cotidiana",
+    excerpt:
+      "Desde el conurbano bonaerense llega Cancheros, presentando Vol. 1, su primer trabajo discográfico. Sintetizadores, voces radiales y guitarras punk-garage, con humor y sarcasmo sobre la calle y las apariencias.",
+    image: "/prensa/punk-com-ar.jpg",
+    href: "https://punk.com.ar/cancheros-vol-1-una-mirada-ironica-sobre-la-vida-cotidiana/",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+    <div className="flex h-full min-h-0 flex-col md:flex-row">
+      <SiteNav />
+
+      <main
+        id="main"
+        className="min-h-0 min-w-0 flex-1 overflow-y-auto px-6 pt-12 pb-8 md:px-10 md:pt-0 md:pb-10"
+      >
+        <div className="max-w-4xl space-y-10 pb-16">
+          <section aria-label="portada" className="space-y-4 pt-4">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-line">
+              <Image
+                src="/bio.jpg"
+                alt="CANCHEROS"
+                fill
+                priority
+                className="object-cover object-center"
+                sizes="(max-width: 768px) 100vw, 896px"
+              />
+            </div>
+          </section>
+
+          <section id="bio" className="scroll-mt-10 space-y-5">
+            <h1 className="sticky top-12 z-10 bg-gradient-to-b from-bg from-50% to-transparent pb-8 pt-0 font-normal lowercase md:top-0">
+              bio
+            </h1>
+            <div className="max-w-[42rem] space-y-4">
+              <p>
+                En el oeste, donde las calles huelen a humedad y cable quemado,
+                dicen que CANCHEROS ensaya de noche. No es rock: es algo más
+                duro, más sucio. Las paredes transpiran cuando tocan. Los vecinos
+                juran que las guitarras laten como corazones enfermos y que el
+                bajo arrastra algo desde abajo, desde donde no debería haber
+                nada. Algunos aseguran haber visto sombras entrar al galpón y no
+                salir nunca. Una vez entré. Salí distinto. Desde entonces, cada
+                vez que suenan, alguien falta en el barrio. Nadie pregunta. Nadie
+                quiere saber.
+              </p>
+              <p className="text-muted">
+                Nacieron en pandemia, entre ensayos improvisados y bandas que no
+                prosperaron. Hoy suenan rock, garage punk y rock and roll: crudo,
+                desprolijo, con humor y sarcasmo sobre la calle, las apariencias
+                y el conurbano. Todos cantan.
+              </p>
+            </div>
+            <ul className="space-y-0.5 text-muted">
+              {members.map((m) => (
+                <li key={m}>{m}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section id="disco" className="scroll-mt-10 space-y-5">
+            <h2 className="sticky top-12 z-10 bg-gradient-to-b from-bg from-50% to-transparent pb-8 pt-0 font-normal lowercase md:top-0">
+              disco
+            </h2>
+            <div className="relative aspect-square w-full max-w-sm overflow-hidden bg-line">
+              <Image
+                src="/disco/tapa.jpg"
+                alt="CANCHEROS — tapa del disco"
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 384px"
+              />
+            </div>
+            <p>CANCHEROS — 2026</p>
+            <ul className="flex flex-wrap gap-x-5 gap-y-1 lowercase">
+              {platforms.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section id="video" className="scroll-mt-10 space-y-5">
+            <h2 className="sticky top-12 z-10 bg-gradient-to-b from-bg from-50% to-transparent pb-8 pt-0 font-normal lowercase md:top-0">
+              video
+            </h2>
+            <p>balenciaga (homeless rock)</p>
+            <div className="relative aspect-video w-full max-w-3xl overflow-hidden bg-line">
+              <iframe
+                title="CANCHEROS — Balenciaga (Homeless Rock)"
+                src="https://www.youtube.com/embed/dA7rP-fklfo"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                loading="lazy"
+                className="absolute inset-0 h-full w-full border-0"
+              />
+            </div>
+            <p>
+              <a
+                href="https://www.youtube.com/watch?v=dA7rP-fklfo"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                ver en youtube
+              </a>
+            </p>
+          </section>
+
+          <section id="fechas" className="scroll-mt-10 space-y-5">
+            <h2 className="sticky top-12 z-10 bg-gradient-to-b from-bg from-50% to-transparent pb-8 pt-0 font-normal lowercase md:top-0">
+              fechas
+            </h2>
+            <ul className="space-y-5">
+              {dates.map((show) => (
+                <li key={`${show.date}-${show.venue}`} className="space-y-1">
+                  <p>
+                    {show.date}
+                    {show.status === "pasado" ? (
+                      <span className="text-muted"> · pasado</span>
+                    ) : null}
+                  </p>
+                  <p>
+                    {show.href ? (
+                      <a
+                        href={show.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {show.venue}
+                      </a>
+                    ) : (
+                      show.venue
+                    )}
+                    {" — "}
+                    {show.city}
+                  </p>
+                  {show.address ? (
+                    <p className="text-muted">{show.address}</p>
+                  ) : null}
+                  {show.with?.length ? (
+                    <p className="text-muted">
+                      con {show.with.join(" y ")}
+                    </p>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section id="prensa" className="scroll-mt-10 space-y-5">
+            <h2 className="sticky top-12 z-10 bg-gradient-to-b from-bg from-50% to-transparent pb-8 pt-0 font-normal lowercase md:top-0">
+              prensa
+            </h2>
+            <ul className="space-y-10">
+              {press.map((item) => (
+                <li key={item.href} className="space-y-3">
+                  <div className="relative aspect-[607/363] w-full max-w-md overflow-hidden bg-line">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 448px"
+                    />
+                  </div>
+                  <p className="text-muted lowercase">
+                    {item.source} · {item.date}
+                  </p>
+                  <p>{item.title}</p>
+                  <p className="text-muted">{item.excerpt}</p>
+                  <p>
+                    <a href={item.href} target="_blank" rel="noopener noreferrer">
+                      leer nota
+                    </a>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section id="contacto" className="scroll-mt-10 space-y-3">
+            <h2 className="sticky top-12 z-10 bg-gradient-to-b from-bg from-50% to-transparent pb-8 pt-0 font-normal lowercase md:top-0">
+              contacto
+            </h2>
+            <p>
+              <a href="mailto:mansionconurbano@gmail.com">
+                mansionconurbano@gmail.com
+              </a>
+            </p>
+            <p className="text-muted lowercase">shows · booking</p>
+          </section>
         </div>
       </main>
     </div>
