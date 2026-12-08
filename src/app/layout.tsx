@@ -1,5 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans } from "next/font/google";
+import {
+  siteDescription,
+  siteName,
+  siteTitle,
+  siteUrl,
+  socialLinks,
+} from "@/lib/site";
 import "./globals.css";
 
 /* Instrument Sans ≈ Diatype (la tipografía de la referencia Cargo) */
@@ -9,14 +16,9 @@ const instrument = Instrument_Sans({
   weight: ["400", "500"],
 });
 
-const siteUrl = "https://cancheros.vercel.app";
-
-const title = "CANCHEROS — rock del conurbano, San Martín BA";
-const description =
-  "CANCHEROS es una banda de rock / garage punk de San Martín, Buenos Aires. Disco 2026 por El Espanto Rekords. Escuchá en Spotify y Bandcamp.";
-
 export const viewport: Viewport = {
   themeColor: "#fff8f8",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -24,11 +26,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: title,
-    template: "%s — CANCHEROS",
+    default: siteTitle,
+    template: `%s — ${siteName}`,
   },
-  description,
-  applicationName: "CANCHEROS",
+  description: siteDescription,
+  applicationName: siteName,
   keywords: [
     "CANCHEROS",
     "rock argentino",
@@ -40,21 +42,22 @@ export const metadata: Metadata = {
     "Balenciaga Homeless Rock",
     "banda rock Buenos Aires",
   ],
-  authors: [{ name: "CANCHEROS", url: siteUrl }],
-  creator: "CANCHEROS",
-  publisher: "CANCHEROS",
+  authors: [{ name: siteName, url: siteUrl }],
+  creator: siteName,
+  publisher: siteName,
   category: "music",
   openGraph: {
     type: "website",
     locale: "es_AR",
     url: siteUrl,
-    siteName: "CANCHEROS",
+    siteName,
     title: "CANCHEROS — rock del conurbano",
     description:
       "Banda de rock / garage punk de San Martín, Buenos Aires. Disco disponible en Spotify y Bandcamp.",
     images: [
       {
         url: "/og.jpg",
+        secureUrl: `${siteUrl}/og.jpg`,
         width: 1200,
         height: 630,
         alt: "CANCHEROS — banda de rock del conurbano",
@@ -67,7 +70,7 @@ export const metadata: Metadata = {
     title: "CANCHEROS — rock del conurbano",
     description:
       "Banda de rock / garage punk de San Martín, Buenos Aires.",
-    images: ["/og.jpg"],
+    images: [`${siteUrl}/og.jpg`],
   },
   robots: {
     index: true,
@@ -80,9 +83,19 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  alternates: { canonical: siteUrl },
+  alternates: {
+    canonical: siteUrl,
+    languages: {
+      "es-AR": siteUrl,
+    },
+  },
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  other: {
+    "og:image:width": "1200",
+    "og:image:height": "630",
   },
 };
 
@@ -92,22 +105,23 @@ const jsonLd = {
     {
       "@type": "MusicGroup",
       "@id": `${siteUrl}/#band`,
-      name: "CANCHEROS",
+      name: siteName,
       alternateName: "Cancheros",
       genre: ["Rock", "Garage punk", "Rock and roll"],
       url: siteUrl,
-      email: "mansionconurbano@gmail.com",
-      image: `${siteUrl}/og.jpg`,
+      email: socialLinks.email,
+      image: [`${siteUrl}/og.jpg`, `${siteUrl}/bio.jpg`],
       logo: `${siteUrl}/cancheros.svg`,
       foundingLocation: {
         "@type": "Place",
         name: "San Martín, Buenos Aires, Argentina",
       },
       sameAs: [
-        "https://open.spotify.com/artist/7K4gQFcTsYHaSwrIBsXbNz",
-        "https://elespantorekords.bandcamp.com/album/cancheros",
-        "https://www.instagram.com/cancheros.rnr",
-        "https://www.youtube.com/watch?v=dA7rP-fklfo",
+        socialLinks.spotify,
+        socialLinks.bandcamp,
+        socialLinks.instagram,
+        socialLinks.youtube,
+        socialLinks.bandsintown,
       ],
       member: [
         { "@type": "Person", name: "pol" },
@@ -123,19 +137,16 @@ const jsonLd = {
         byArtist: { "@id": `${siteUrl}/#band` },
         numTracks: 10,
         image: `${siteUrl}/disco/tapa.jpg`,
-        url: "https://open.spotify.com/album/3dsOlbJPTiu40dO05LqgP2",
-        sameAs: [
-          "https://open.spotify.com/album/3dsOlbJPTiu40dO05LqgP2",
-          "https://elespantorekords.bandcamp.com/album/cancheros",
-        ],
+        url: socialLinks.spotifyAlbum,
+        sameAs: [socialLinks.spotifyAlbum, socialLinks.bandcamp],
       },
     },
     {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
-      name: "CANCHEROS",
-      description,
+      name: siteName,
+      description: siteDescription,
       inLanguage: "es-AR",
       publisher: { "@id": `${siteUrl}/#band` },
     },

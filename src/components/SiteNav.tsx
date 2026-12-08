@@ -29,6 +29,10 @@ const socials = [
     href: "https://www.instagram.com/cancheros.rnr",
     label: "instagram",
   },
+  {
+    href: "https://www.bandsintown.com/a/15678461",
+    label: "bandsintown",
+  },
 ];
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {

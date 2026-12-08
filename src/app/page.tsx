@@ -187,6 +187,15 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <p>
+              <a
+                href="https://www.bandsintown.com/a/15678461"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                ver fechas en bandsintown
+              </a>
+            </p>
           </section>
 
           <section id="prensa" className="scroll-mt-10 space-y-5">
