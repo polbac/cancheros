@@ -68,7 +68,7 @@ export default function Home() {
           </section>
 
           <section id="bio" className="scroll-mt-10 space-y-5">
-            <h1 className="sticky top-12 z-10 bg-gradient-to-b from-bg from-50% to-transparent pb-8 pt-0 font-normal lowercase md:top-0">
+            <h1 className="font-normal lowercase md:sticky md:top-0 md:z-10 md:bg-gradient-to-b md:from-bg md:from-50% md:to-transparent md:pb-8 md:pt-0">
               bio
             </h1>
             <div className="max-w-[42rem] space-y-4">
@@ -98,7 +98,7 @@ export default function Home() {
           </section>
 
           <section id="disco" className="scroll-mt-10 space-y-5">
-            <h2 className="sticky top-12 z-10 bg-gradient-to-b from-bg from-50% to-transparent pb-8 pt-0 font-normal lowercase md:top-0">
+            <h2 className="font-normal lowercase md:sticky md:top-0 md:z-10 md:bg-gradient-to-b md:from-bg md:from-50% md:to-transparent md:pb-8 md:pt-0">
               disco
             </h2>
             <div className="relative aspect-square w-full max-w-sm overflow-hidden bg-line">
@@ -123,7 +123,7 @@ export default function Home() {
           </section>
 
           <section id="video" className="scroll-mt-10 space-y-5">
-            <h2 className="sticky top-12 z-10 bg-gradient-to-b from-bg from-50% to-transparent pb-8 pt-0 font-normal lowercase md:top-0">
+            <h2 className="font-normal lowercase md:sticky md:top-0 md:z-10 md:bg-gradient-to-b md:from-bg md:from-50% md:to-transparent md:pb-8 md:pt-0">
               video
             </h2>
             <p>balenciaga (homeless rock)</p>
@@ -149,7 +149,7 @@ export default function Home() {
           </section>
 
           <section id="fechas" className="scroll-mt-10 space-y-5">
-            <h2 className="sticky top-12 z-10 bg-gradient-to-b from-bg from-50% to-transparent pb-8 pt-0 font-normal lowercase md:top-0">
+            <h2 className="font-normal lowercase md:sticky md:top-0 md:z-10 md:bg-gradient-to-b md:from-bg md:from-50% md:to-transparent md:pb-8 md:pt-0">
               fechas
             </h2>
             <ul className="space-y-5">
@@ -190,7 +190,7 @@ export default function Home() {
           </section>
 
           <section id="prensa" className="scroll-mt-10 space-y-5">
-            <h2 className="sticky top-12 z-10 bg-gradient-to-b from-bg from-50% to-transparent pb-8 pt-0 font-normal lowercase md:top-0">
+            <h2 className="font-normal lowercase md:sticky md:top-0 md:z-10 md:bg-gradient-to-b md:from-bg md:from-50% md:to-transparent md:pb-8 md:pt-0">
               prensa
             </h2>
             <ul className="space-y-10">
@@ -221,7 +221,7 @@ export default function Home() {
           </section>
 
           <section id="contacto" className="scroll-mt-10 space-y-3">
-            <h2 className="sticky top-12 z-10 bg-gradient-to-b from-bg from-50% to-transparent pb-8 pt-0 font-normal lowercase md:top-0">
+            <h2 className="font-normal lowercase md:sticky md:top-0 md:z-10 md:bg-gradient-to-b md:from-bg md:from-50% md:to-transparent md:pb-8 md:pt-0">
               contacto
             </h2>
             <p>
